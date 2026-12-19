@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodie – Delicious Food, Delivered to You</title>
+  <meta name="description" content="Order burgers, pizza, chicken, noodles, rice and drinks online with Foodie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<!-- data-root: path back to the project root. data-page: used to highlight the active menu link. -->
+<body data-root="" data-page="home">
+
+  <!-- Header is created by renderLayout() in js/main.js -->
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Delicious Food, Delivered to You!</h1>
+        <p>Fresh burgers, hot pizza, crispy chicken, noodles, rice and cold drinks. Pick your favourites and we bring them to your door.</p>
+        <a href="pages/menu.html" class="btn btn-primary btn-large">Order Now</a>
+      </div>
+    </section>
+
+    <!-- 2. Search -->
+    <section class="container search-section">
+      <form id="home-search" class="search-bar" role="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="home-search-input" placeholder="Search for a dish, e.g. Cheeseburger" aria-label="Search food by name">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </section>
+
+    <!-- 3. Categories -->
+    <section class="section container">
+      <h2 class="section-title">Browse by category</h2>
+      <div id="category-list" class="category-grid"></div>
+    </section>
+
+    <!-- 4. Popular food -->
+    <section class="section container">
+      <div class="section-head">
+        <h2 class="section-title">Popular right now</h2>
+        <a href="pages/menu.html" class="link-more">See full menu</a>
+      </div>
+      <div id="popular-list" class="product-grid"></div>
+    </section>
+
+    <!-- 5. Special offers -->
+    <section class="section offers-section">
+      <div class="container">
+        <h2 class="section-title">Special offers</h2>
+        <div class="offer-grid">
+          <article class="offer-card">
+            <i class="fa-solid fa-percent"></i>
+            <h3>10% off orders over $30</h3>
+            <p>The discount is applied automatically in your cart and at checkout.</p>
+          </article>
+          <article class="offer-card">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <h3>No delivery fee on pickup</h3>
+            <p>Choose Pickup at checkout and skip the $2.50 delivery fee.</p>
+          </article>
+          <article class="offer-card">
+            <i class="fa-solid fa-glass-water"></i>
+            <h3>Cool drinks from $2.50</h3>
+            <p>Add a cold drink to any meal. <a href="pages/menu.html?category=Drinks">See drinks</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Customer reviews (sample feedback) -->
+    <section class="section container">
+      <h2 class="section-title">What customers say</h2>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>"The double cheeseburger was hot and juicy. Ordering took less than two minutes."</p>
+          <strong>Sophea K.</strong>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>"Easy to find what I wanted. The cart and checkout are very clear."</p>
+          <strong>Daniel R.</strong>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="4 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+          <p>"Great noodles and fast pickup. I would like even more drink choices."</p>
+          <strong>Mei L.</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer is created by renderLayout() in js/main.js -->
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Script order matters: data first, then shared helpers, then page code -->
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

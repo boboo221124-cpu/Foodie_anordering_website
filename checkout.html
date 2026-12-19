@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – Foodie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="../" data-page="checkout">
+
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container page">
+    <div class="page-header">
+      <h1>Checkout</h1>
+    </div>
+
+    <!-- Shown only when the cart is empty -->
+    <div id="checkout-empty" class="empty-state" hidden>
+      <i class="fa-solid fa-cart-shopping"></i>
+      <h2>Your cart is empty</h2>
+      <p>Add some food to your cart before checking out.</p>
+      <a href="menu.html" class="btn btn-primary">Browse the menu</a>
+    </div>
+
+    <div id="checkout-layout" class="checkout-layout">
+      <form id="checkout-form" class="form-card" novalidate>
+        <h2>Your details</h2>
+
+        <div class="form-group">
+          <label for="fullName">Full name *</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name">
+          <span class="error-text" id="error-fullName"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 012 345 678" autocomplete="tel">
+            <span class="error-text" id="error-phone"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <span class="error-text" id="error-email"></span>
+          </div>
+        </div>
+
+        <h2>Delivery</h2>
+        <div class="option-list">
+          <label class="option">
+            <input type="radio" name="delivery" value="standard" checked>
+            <span><strong>Standard delivery</strong><small>$2.50 delivery fee</small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="delivery" value="pickup">
+            <span><strong>Pickup</strong><small>No delivery fee. Collect at our store.</small></span>
+          </label>
+        </div>
+
+        <div class="form-group" id="address-group">
+          <label for="address">Delivery address *</label>
+          <textarea id="address" name="address" rows="3" autocomplete="street-address"></textarea>
+          <span class="error-text" id="error-address"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional instructions (optional)</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="e.g. Please ring the bell twice"></textarea>
+        </div>
+
+        <h2>Payment</h2>
+        <div class="option-list">
+          <label class="option">
+            <input type="radio" name="payment" value="Cash on Delivery" checked>
+            <span><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="payment" value="Simulated Online Payment">
+            <span><strong>Online payment (demo)</strong><small>Simulation only</small></span>
+          </label>
+        </div>
+        <p id="online-note" class="notice" hidden><i class="fa-solid fa-circle-info"></i> This is a demonstration. No card details are collected and no money is charged.</p>
+
+        <button type="submit" class="btn btn-primary btn-block btn-large">Confirm order</button>
+      </form>
+
+      <aside id="checkout-summary" class="summary-box" aria-label="Order summary"></aside>
+    </div>
+  </main>
+
+  <!-- Order confirmation window -->
+  <div id="confirm-modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <i class="fa-solid fa-circle-check modal-icon"></i>
+      <h2 id="confirm-title">Order confirmed!</h2>
+      <p>Thank you for ordering with Foodie.</p>
+      <p>Your order number is</p>
+      <p class="order-number" id="confirm-order-id"></p>
+      <a href="orders.html" class="btn btn-primary btn-block">View my orders</a>
+      <a href="menu.html" class="btn btn-outline btn-block">Order more food</a>
+    </div>
+  </div>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>
+
